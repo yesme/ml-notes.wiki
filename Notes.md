@@ -1,0 +1,79 @@
+# Install Deep Learning Platform
+The following packages will be installed:
+* Proprietary Nvidia Driver
+* CUDA 8.0 and cuDNN 6.0
+* Oracle Java 8
+* Python 2.7, pip, Virtualenv, Numpy
+* OpenBLAS 0.2.19
+* OpenCV 3.2
+* MxNet
+
+## Install Nvidia Driver
+Install the Proprietary GPU Driver. Use the latest official release.
+```
+sudo add-apt-repository -y ppa:graphics-drivers/ppa
+sudo apt -y update
+sudo apt -y install nvidia-381 mesa-common-dev freeglut3-dev
+```
+Make sure it doesn't load the graphic login session
+```
+sudo systemctl set-default multi-user.target
+```
+## Install CUDA 8.0 and cuDNN 6.0
+```
+sudo ./cuda_8.[..].run --tmpdir=/tmp
+```
+Copy cuDNN to the cuda directories. (make sure those are symlinks) 
+```
+export PATH=$PATH:/usr/local/cuda-8.0/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-8.0/lib64
+```
+## Install Oracle Java 8
+Install Oracle Java with its proprietary binary
+```
+sudo add-apt-repository -y ppa:webupd8team/java
+sudo apt -y update
+sudo apt -y install oracle-java8-installer
+```
+Check Java Compiler version and set default
+```
+javac -version
+sudo apt -y install oracle-java8-set-default
+```
+## Install Python 2.7, pip, Virtualenv, Numpy
+```
+sudo apt -y install python-pip python-virtualenv
+virtualenv ~/.venv
+source ~/.venv/bin/activate
+pip install numpy
+```
+Set into `bashrc.sh` to make sure pip is always under virtualenv
+```
+export PIP_REQUIRE_VIRTUALENV=true
+```
+## OpenBLAS 0.2.19
+Download + compile
+## Install OpenCV 3.2
+Download:
+* https://github.com/opencv/opencv/archive/3.2.0.zip
+* https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
+
+Configure CMAKE
+```
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+    -D WITH_OPENGL=ON \
+    -D WITH_CUDA=ON \
+    -D ENABLE_FAST_MATH=1 \
+    -D CUDA_FAST_MATH=1 \
+    -D WITH_CUBLAS=1 \
+    -D CMAKE_INSTALL_PREFIX=/usr/local \
+    -D INSTALL_PYTHON_EXAMPLES=ON \
+    -D INSTALL_C_EXAMPLES=ON \
+    -D OPENCV_EXTRA_MODULES_PATH=~/tmp/opencv_contrib-3.2.0/modules \
+    -D BUILD_EXAMPLES=ON ..
+```
+Replace `LAPACKE_H_PATH-NOTFOUND` with `/opt/OpenBLAS/include` to avoid compiling issue
+
+References
+* http://withr.me/install-opencv-on-ubuntu-16/
+* http://notes.maxwi.com/2017/03/01/ubuntu-compile-opencv2-with-cuda-and-ffmpeg/
