@@ -9,10 +9,7 @@ The following packages will be installed:
 * MxNet
 
 ## (Optional) bcache
-Install `bcache` package (Ref: https://yq.aliyun.com/articles/60734)
-```
-sudo apt -y install bcache bcache-tools
-```
+Ref: https://yq.aliyun.com/articles/60734
 Setup caching device
 ```
 #make-bcache --help
@@ -43,7 +40,7 @@ Register both of the devices
 ```
 Attach caching to backing
 ```
-#echo [cache set UUID] > /sys/block/[backing]/bcache/attach
+#echo [cache set UUID] > /sys/block/bcache0/bcache/attach
 #cat /sys/block/[backing]/bcache/state 
 ```
 ## Install Nvidia Driver
