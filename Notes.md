@@ -8,6 +8,44 @@ The following packages will be installed:
 * OpenCV 3.2
 * MxNet
 
+## (Optional) bcache
+Install `bcache` package (Ref: https://yq.aliyun.com/articles/60734)
+```
+sudo apt -y install bcache bcache-tools
+```
+Setup caching device
+```
+#make-bcache --help
+Usage: make-bcache [options] device
+        -C, --cache             Format a cache device
+        -B, --bdev              Format a backing device
+        -b, --bucket            bucket size
+        -w, --block             block size (hard sector size of SSD, often 2k)
+        -o, --data-offset       data offset in sectors
+            --cset-uuid         UUID for the cache set
+            --writeback         enable writeback
+            --discard           enable discards
+            --cache_replacement_policy=(lru|fifo)
+        -h, --help              display this help and exit
+
+#make-bcache -C -b 1MiB -w 4KiB --discard --cache_replacement_policy=lru /dev/[caching]
+```
+Setup backing device
+```
+#make-bcache -B --writeback -w 4KiB /dev/[backing] --wipe-bcache
+```
+Register both of the devices
+```
+#echo /dev/[caching] > /sys/fs/bcache/register
+#echo /dev/[backing] > /sys/fs/bcache/register
+#ll /sys/fs/bcache/ # get the cache set UUID
+#lsblk # check backing device
+```
+Attach caching to backing
+```
+#echo [cache set UUID] > /sys/block/[backing]/bcache/attach
+#cat /sys/block/[backing]/bcache/state 
+```
 ## Install Nvidia Driver
 Install the Proprietary GPU Driver. Use the latest official release.
 ```
