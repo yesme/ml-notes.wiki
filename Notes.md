@@ -41,7 +41,7 @@ Register both of the devices
 Attach caching to backing
 ```
 #echo [cache set UUID] > /sys/block/bcache0/bcache/attach
-#cat /sys/block/[backing]/bcache/state 
+#cat /sys/block/bcache0/bcache/state 
 ```
 ## Install Nvidia Driver
 Install the Proprietary GPU Driver. Use the latest official release.
@@ -92,7 +92,10 @@ Download + compile
 Download:
 * https://github.com/opencv/opencv/archive/3.2.0.zip
 * https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
-
+Install packages
+```
+sudo apt install build-essential cmake pkg-config libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev libavcodec-dev libavformat-dev libswscale-dev libv4l-dev libxvidcore-dev libx264-dev libgtk-3-dev libatlas-base-dev gfortran liblapacke-dev
+```
 Configure CMAKE
 ```
 cmake -D CMAKE_BUILD_TYPE=RELEASE \
@@ -107,7 +110,7 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
     -D OPENCV_EXTRA_MODULES_PATH=~/tmp/opencv_contrib-3.2.0/modules \
     -D BUILD_EXAMPLES=ON ..
 ```
-Replace `LAPACKE_H_PATH-NOTFOUND` with `/opt/OpenBLAS/include` to avoid compiling issue
+?? Replace `LAPACKE_H_PATH-NOTFOUND` with `/opt/OpenBLAS/include` to avoid compiling issue
 
 References
 * http://withr.me/install-opencv-on-ubuntu-16/
