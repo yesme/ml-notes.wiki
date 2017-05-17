@@ -89,14 +89,22 @@ source ~/.venv/bin/activate
 export PIP_REQUIRE_VIRTUALENV=true
 ```
 ## OpenBLAS 0.2.19
-Download + compile
+Install LAPACK
+```
+sudo apt install liblapacke-dev
+```
+Make and install (be careful of the prefix)
+```
+make
+sudo make PREFIX=/usr/local install
+```
 ## Install OpenCV 3.2
 Download:
 * https://github.com/opencv/opencv/archive/3.2.0.zip
 * https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
 Install packages
 ```
-sudo apt install build-essential cmake pkg-config libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev libavcodec-dev libavformat-dev libswscale-dev libv4l-dev libxvidcore-dev libx264-dev libgtk-3-dev libatlas-base-dev gfortran liblapacke-dev
+sudo apt install build-essential cmake pkg-config libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev libavcodec-dev libavformat-dev libswscale-dev libv4l-dev libxvidcore-dev libx264-dev libgtk-3-dev libatlas-base-dev gfortran
 ```
 Configure CMAKE
 ```
