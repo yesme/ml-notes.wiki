@@ -5,8 +5,9 @@ The following packages will be installed:
 * Proprietary Nvidia Driver
 * CUDA 8.0 and cuDNN 6.0
 * Oracle Java 8
-* Python 2.7, pip, Virtualenv, Numpy
+* Python 2.7, pip, Virtualenv
 * OpenBLAS 0.2.19
+* Numpy 1.12.1
 * OpenCV 3.2
 * MxNet
 
@@ -102,7 +103,44 @@ sudo apt install liblapacke-dev
 Make and install (be careful of the prefix)
 ```
 make
-sudo make PREFIX=/usr/local install
+sudo make install
+```
+## Numpy 1.12.1
+Download Numpy (https://github.com/numpy/numpy/releases/tag/v1.12.1)
+```
+cd numpy
+cp site.cfg.example site.cfg
+```
+Uncomment these lines
+```
+[openblas]
+libraries = openblas
+library_dirs = /opt/OpenBLAS/lib
+include_dirs = /opt/OpenBLAS/include
+```
+Check configuration, build, install (optionally in a virutalenv)
+```
+python setup.py config
+```
+The output should look something like this
+```
+openblas_info:
+  FOUND:
+    libraries = ['openblas', 'openblas']
+    library_dirs = ['/opt/OpenBLAS/lib']
+    language = c
+    define_macros = [('HAVE_CBLAS', None)]
+
+  FOUND:
+    libraries = ['openblas', 'openblas']
+    library_dirs = ['/opt/OpenBLAS/lib']
+    language = c
+    define_macros = [('HAVE_CBLAS', None)]
+```
+Then just build and install
+```
+python setup.py build
+python setup.py install
 ```
 ## Install OpenCV 3.2
 Download:
@@ -126,7 +164,6 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
     -D OPENCV_EXTRA_MODULES_PATH=~/tmp/opencv_contrib-3.2.0/modules \
     -D BUILD_EXAMPLES=ON ..
 ```
-?? Replace `LAPACKE_H_PATH-NOTFOUND` with `/opt/OpenBLAS/include` to avoid compiling issue
 
 References
 * http://withr.me/install-opencv-on-ubuntu-16/
