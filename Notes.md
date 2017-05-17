@@ -5,11 +5,12 @@ The following packages will be installed:
 * Proprietary Nvidia Driver
 * CUDA 8.0 and cuDNN 6.0
 * Oracle Java 8
-* Python 2.7, pip, Virtualenv
+* Python 2.7, pip
 * OpenBLAS 0.2.19
 * Numpy 1.12.1
 * OpenCV 3.2
 * MxNet
+* VirtualEnv
 
 ## (Optional) bcache
 Ref: https://yq.aliyun.com/articles/60734
@@ -66,7 +67,9 @@ sudo systemctl set-default multi-user.target
 ```
 sudo ./cuda_8.[..].run --tmpdir=/tmp
 ```
-Copy cuDNN to the cuda directories. (make sure those are symlinks) 
+Copy cuDNN to the cuda directories. (make sure those are symlinks)
+
+Add the following links to `.bashrc`
 ```
 export PATH=$PATH:/usr/local/cuda-8.0/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-8.0/lib64
@@ -86,14 +89,6 @@ sudo apt -y install oracle-java8-set-default
 ## Install Python 2.7, pip, Virtualenv
 ```
 sudo apt -y install python-pip python-virtualenv
-virtualenv ~/.venv
-source ~/.venv/bin/activate
-pip install numpy
-```
-Set into `bashrc.sh` to make sure pip is always under virtualenv
-```
-source ~/.venv/bin/activate
-export PIP_REQUIRE_VIRTUALENV=true
 ```
 ## OpenBLAS 0.2.19
 Install LAPACK
@@ -103,7 +98,13 @@ sudo apt install liblapacke-dev
 Make and install (be careful of the prefix)
 ```
 make
-sudo make install
+sudo make PREFIX=/usr/local/openblas install
+```
+Add the following to `.bashrc`
+```
+export PATH=$PATH:/usr/local/openblas/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/openblas/lib
+export CPATH=$CPATH:/usr/local/openblas/include
 ```
 ## Numpy 1.12.1
 Download Numpy (https://github.com/numpy/numpy/releases/tag/v1.12.1)
@@ -116,13 +117,13 @@ Uncomment these lines
 ```
 [openblas]
 libraries = openblas
-library_dirs = /opt/OpenBLAS/lib
-include_dirs = /opt/OpenBLAS/include
+library_dirs = /usr/local/openblas/lib
+include_dirs = /usr/local/openblas/include
 
 [fftw]
 libraries = fftw3
 ```
-Check configuration, build, install (optionally in a virutalenv)
+Check configuration, build, install
 ```
 python setup.py config
 ```
@@ -144,7 +145,7 @@ openblas_info:
 Then just build and install
 ```
 python setup.py build
-python setup.py install
+sudo python setup.py install
 ```
 ## Install OpenCV 3.2
 Download:
@@ -172,3 +173,15 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 References
 * http://withr.me/install-opencv-on-ubuntu-16/
 * http://notes.maxwi.com/2017/03/01/ubuntu-compile-opencv2-with-cuda-and-ffmpeg/
+
+## [LAST STEP] Setup Virtualenv
+WARNING! Do not setup virtualenv unless you have all the above steps done. Otherwise some libraries refer to *your* local virtualenv python and its pip packages
+```
+virtualenv ~/.venv
+source ~/.venv/bin/activate
+```
+Set into `bashrc.sh` to make sure pip is always under virtualenv
+```
+source ~/.venv/bin/activate
+export PIP_REQUIRE_VIRTUALENV=true
+```
