@@ -108,6 +108,7 @@ sudo make install
 ## Numpy 1.12.1
 Download Numpy (https://github.com/numpy/numpy/releases/tag/v1.12.1)
 ```
+sudo apt install libfftw3-dev
 cd numpy
 cp site.cfg.example site.cfg
 ```
@@ -117,6 +118,9 @@ Uncomment these lines
 libraries = openblas
 library_dirs = /opt/OpenBLAS/lib
 include_dirs = /opt/OpenBLAS/include
+
+[fftw]
+libraries = fftw3
 ```
 Check configuration, build, install (optionally in a virutalenv)
 ```
