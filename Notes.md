@@ -1,5 +1,7 @@
 # Install Deep Learning Platform
 The following packages will be installed:
+* (Optional) bcache
+* Basic build environment
 * Proprietary Nvidia Driver
 * CUDA 8.0 and cuDNN 6.0
 * Oracle Java 8
@@ -43,6 +45,10 @@ Attach caching to backing
 ```
 #echo [cache set UUID] > /sys/block/bcache0/bcache/attach
 #cat /sys/block/bcache0/bcache/state 
+```
+## Basic build environment
+```
+sudo apt install build-essential cmake pkg-config gfortran
 ```
 ## Install Nvidia Driver
 Install the Proprietary GPU Driver. Use the latest official release.
@@ -104,7 +110,7 @@ Download:
 * https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
 Install packages
 ```
-sudo apt install build-essential cmake pkg-config libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev libavcodec-dev libavformat-dev libswscale-dev libv4l-dev libxvidcore-dev libx264-dev libgtk-3-dev libatlas-base-dev gfortran
+sudo apt install libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev libavcodec-dev libavformat-dev libswscale-dev libv4l-dev libxvidcore-dev libx264-dev libgtk-3-dev libatlas-base-dev
 ```
 Configure CMAKE
 ```
