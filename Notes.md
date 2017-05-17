@@ -10,6 +10,8 @@ The following packages will be installed:
 * Numpy 1.12.1
 * OpenCV 3.2
 * MxNet
+* TensorFlow & Keras
+* Caffe/Caffe2
 * VirtualEnv
 
 ## (Optional) bcache
