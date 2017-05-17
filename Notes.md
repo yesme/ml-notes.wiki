@@ -85,6 +85,7 @@ pip install numpy
 ```
 Set into `bashrc.sh` to make sure pip is always under virtualenv
 ```
+source ~/.venv/bin/activate
 export PIP_REQUIRE_VIRTUALENV=true
 ```
 ## OpenBLAS 0.2.19
