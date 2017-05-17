@@ -83,7 +83,7 @@ Check Java Compiler version and set default
 javac -version
 sudo apt -y install oracle-java8-set-default
 ```
-## Install Python 2.7, pip, Virtualenv, Numpy
+## Install Python 2.7, pip, Virtualenv
 ```
 sudo apt -y install python-pip python-virtualenv
 virtualenv ~/.venv
