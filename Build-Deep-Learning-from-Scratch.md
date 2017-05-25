@@ -1,4 +1,4 @@
-# Install Deep Learning Platform
+# Build Deep Learning Platform from Scratch (Ubuntu Server HWE 16.04.2)
 The following packages will be installed:
 * (Optional) bcache
 * Basic build environment
@@ -9,9 +9,9 @@ The following packages will be installed:
 * OpenBLAS 0.2.19
 * Numpy 1.12.1
 * OpenCV 3.2
-* MxNet
-* TensorFlow & Keras
-* Caffe/Caffe2
+* MxNet (TODO)
+* TensorFlow & Keras (TODO)
+* Caffe/Caffe2 (TODO)
 * VirtualEnv
 
 ## (Optional) bcache
